@@ -1,0 +1,27 @@
+spring.application.name=api-gatewaay
+
+server.port=8080
+
+# Eureka config
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+
+Enable service discovery
+spring.cloud.gateway.discovery.locator.enabled=true
+
+# Items service route
+spring.cloud.gateway.routes[0].id=items-service
+spring.cloud.gateway.routes[0].uri=lb://ITEMS-SERVICE
+spring.cloud.gateway.routes[0].predicates[0]=Path=/items/**
+
+# Payment service route
+spring.cloud.gateway.routes[1].id=payment-service
+spring.cloud.gateway.routes[1].uri=lb://PAYMENT-SERVICE
+spring.cloud.gateway.routes[1].predicates[0]=Path=/payments/**
+
+# User service route
+spring.cloud.gateway.routes[2].id=user-service
+spring.cloud.gateway.routes[2].uri=lb://USER-SERVICES
+spring.cloud.gateway.routes[2].predicates[0]=Path=/users/**
